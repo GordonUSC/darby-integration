@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Darby · Integration Dossier · Dragon House Sessions</title>
+<style>
+  :root{
+    --gold:#e8b64c; --gold2:#f6d98a; --gold3:#fff2cf;
+    --ink:#f4eede; --soft:#c8bfa0; --mut:#9a9078;
+    --night:#0f0b24; --night2:#171232; --panel:#1d1740; --panel2:#251d52;
+    --line:#3a2f66; --rad:#8fc7ff; --rad2:#cfe6ff; --parch:#efe3c4; --parchink:#2c2410;
+    --nec:#b98cff; --good:#5fcf9b; --danger:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); line-height:1.62; -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1200px 600px at 15% -8%, rgba(143,199,255,.14), transparent 60%),
+      radial-gradient(1100px 500px at 88% 2%, rgba(232,182,76,.16), transparent 55%),
+      radial-gradient(900px 700px at 50% 108%, rgba(185,140,255,.10), transparent 60%),
+      var(--night);}
+  .wrap{max-width:900px; margin:0 auto; padding:0 20px}
+  a{color:var(--gold2)}
+  .halobar{position:fixed; top:0; left:0; width:100%; height:5px; z-index:99;
+    background:linear-gradient(90deg,var(--gold),var(--gold3),var(--rad2),var(--gold3),var(--gold))}
+  nav{position:sticky; top:5px; z-index:80; backdrop-filter:blur(10px); background:rgba(15,11,36,.75); border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex; gap:5px; flex-wrap:wrap; padding:9px 20px; justify-content:center}
+  nav a{color:var(--soft); text-decoration:none; font-size:12.5px; font-weight:600; padding:6px 10px; border-radius:8px; white-space:nowrap}
+  nav a:hover{color:#fff; background:var(--panel)}
+  header{position:relative; text-align:center; padding:70px 20px 48px; overflow:hidden}
+  .stars{position:absolute; inset:0; pointer-events:none; opacity:.6;
+    background:radial-gradient(1.5px 1.5px at 12% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 18%,#ffe9a8,transparent),
+    radial-gradient(1px 1px at 40% 62%,#bcd7ff,transparent),radial-gradient(2px 2px at 86% 55%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 55% 40%,#e8c8ff,transparent),radial-gradient(1px 1px at 22% 80%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 92% 82%,#ffe9a8,transparent)}
+  .wings{font-size:40px; filter:drop-shadow(0 0 18px rgba(232,182,76,.5)); margin-bottom:2px}
+  .badge{display:inline-block; font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; font-weight:800;
+    color:var(--gold2); border:1px solid var(--gold); border-radius:999px; padding:6px 15px; background:rgba(232,182,76,.08)}
+  header h1{font-size:clamp(30px,6vw,52px); margin:.28em 0 .08em; line-height:1.08; letter-spacing:-.01em}
+  header h1 .grad{background:linear-gradient(90deg,var(--gold2),#fff 45%,var(--rad) 92%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+  header p.sub{font-size:18px; color:var(--soft); max-width:600px; margin:12px auto 0}
+  .metawink{margin:18px auto 0; max-width:560px; font-style:italic; color:var(--rad2); font-size:15px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 0}
+  section{padding:44px 0; border-top:1px solid var(--line)}
+  h2{font-size:26px; margin:0 0 4px; display:flex; align-items:center; gap:11px; letter-spacing:-.01em}
+  h2 .em{font-size:24px; filter:drop-shadow(0 0 8px rgba(232,182,76,.4))}
+  .lead{color:var(--soft); font-size:17px; margin:6px 0 22px; max-width:720px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:16px}
+  .parch{background:linear-gradient(150deg,#f1e6c8,#e2d2a8); color:var(--parchink); border:1px solid #cbb887; box-shadow:0 12px 34px rgba(0,0,0,.4)}
+  .parch h3,.parch h4{color:#2c2410; margin-top:0}
+  .parch em{color:#5a4a1e}
+  /* stat block */
+  .statblock{background:linear-gradient(150deg,#f1e6c8,#e6d6ac); color:var(--parchink); border:2px solid var(--gold); border-radius:16px; padding:18px 20px; box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  .statblock .nm{font-size:22px; font-weight:800; color:#3a2c08; letter-spacing:.01em}
+  .statblock .sub{font-style:italic; color:#6a5620; border-bottom:2px solid #b89a4e; padding-bottom:8px; margin-bottom:10px}
+  .abilrow{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0}
+  @media(min-width:560px){.abilrow{grid-template-columns:repeat(6,1fr)}}
+  .abil{background:#fbf4de; border:1px solid #cbb887; border-radius:10px; text-align:center; padding:8px 4px}
+  .abil .a{font-size:10.5px; font-weight:800; letter-spacing:.06em; color:#6a5620}
+  .abil .s{font-size:19px; font-weight:800; color:#2c2410; line-height:1.1}
+  .abil .m{font-size:12px; color:#7a6428}
+  .kv{display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; font-size:14px; margin-top:6px}
+  @media(min-width:560px){.kv{grid-template-columns:1fr 1fr 1fr}}
+  .kv div b{color:#3a2c08}
+  .kv div span{color:#5a4a1e}
+  /* party grid */
+  .party{display:grid; grid-template-columns:1fr; gap:12px}
+  @media(min-width:680px){.party{grid-template-columns:1fr 1fr}}
+  .pc{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .pc h4{margin:0 0 3px; font-size:16px; color:var(--gold2); display:flex; align-items:center; gap:8px}
+  .pc .role{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut)}
+  .pc p{margin:7px 0 0; font-size:14px; color:var(--soft)}
+  .pc .plug{margin-top:8px; font-size:13px; color:var(--rad2)}
+  .pc .plug b{color:#fff}
+  /* role cards */
+  .roles{display:grid; grid-template-columns:1fr; gap:12px}
+  @media(min-width:680px){.roles{grid-template-columns:1fr 1fr}}
+  .role4{border-radius:14px; padding:16px 18px; border:1px solid var(--line); position:relative; overflow:hidden; background:var(--panel)}
+  .role4 .ic{font-size:26px}
+  .role4 h4{margin:6px 0 4px; font-size:18px}
+  .role4 p{margin:0; font-size:14px; color:var(--soft)}
+  .role4 .g{position:absolute; inset:0; opacity:.14; pointer-events:none}
+  /* turn flow */
+  .flow{counter-reset:step; padding:0; margin:0; list-style:none}
+  .flow li{position:relative; padding:12px 0 12px 46px; border-bottom:1px dashed var(--line)}
+  .flow li:last-child{border-bottom:none}
+  .flow li::before{counter-increment:step; content:counter(step); position:absolute; left:0; top:10px; width:30px; height:30px;
+    background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#2c2410; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800}
+  .flow b{color:#fff}
+  /* smite table */
+  .st{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px}
+  .st th,.st td{padding:8px 9px; border-bottom:1px solid var(--line); text-align:left}
+  .st th{color:var(--gold2); font-size:11px; text-transform:uppercase; letter-spacing:.05em}
+  .st td:first-child{color:#fff; font-weight:600}
+  .pill{display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px}
+  .pill.g{background:var(--good);color:#06301f} .pill.gold{background:var(--gold);color:#2c2410} .pill.r{background:var(--danger);color:#3a0808} .pill.b{background:var(--rad);color:#04233f}
+  /* tools */
+  .toolgrid{display:grid; grid-template-columns:1fr; gap:16px}
+  @media(min-width:680px){.toolgrid{grid-template-columns:1fr 1fr}}
+  .tool{background:linear-gradient(160deg,#1c1642,#241c54); border:1px solid var(--line); border-radius:18px; padding:20px}
+  .tool h3{margin:0 0 10px; font-size:18px; color:var(--gold2)}
+  .rollbtns{display:flex; flex-wrap:wrap; gap:7px}
+  .rb{border:1px solid var(--line); background:var(--panel2); color:var(--ink); border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit}
+  .rb:hover{border-color:var(--gold); color:#fff}
+  .rollout{margin-top:14px; text-align:center; min-height:60px}
+  .rollout .big{font-size:44px; font-weight:800; color:var(--gold2); line-height:1; filter:drop-shadow(0 0 14px rgba(232,182,76,.4))}
+  .rollout .det{font-size:13px; color:var(--soft); margin-top:4px}
+  .rollout .crit{color:var(--good)} .rollout .fumble{color:var(--danger)}
+  select,input[type=checkbox]{font-family:inherit}
+  .selrow{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:6px}
+  select{background:#100c28; color:#fff; border:1px solid var(--line); border-radius:9px; padding:9px 11px; font-size:14px}
+  label.ck{display:flex; align-items:center; gap:6px; font-size:13.5px; color:var(--soft)}
+  .btn{border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:15px; padding:12px 20px; border-radius:12px; color:#2c2410; background:linear-gradient(135deg,var(--gold2),var(--gold))}
+  .btn:hover{filter:brightness(1.06)}
+  /* oracle */
+  .oracle{background:linear-gradient(160deg,#1a1440,#241a52); border:1px solid var(--line); border-radius:20px; padding:22px}
+  .oracle input.q{width:100%; font-size:16px; padding:14px 15px; border:2px solid var(--line); border-radius:12px; outline:none; font-family:inherit; background:#100c26; color:#fff}
+  .oracle input.q:focus{border-color:var(--gold)}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .chip{background:var(--panel); color:var(--soft); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:12.5px; cursor:pointer; font-weight:600}
+  .chip:hover{background:var(--gold); color:#2c2410; border-color:var(--gold)}
+  .ansCard{margin-top:14px; border-left:4px solid var(--gold); background:#130f2c; border-radius:12px; padding:14px 16px; animation:pop .25s}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ansCard h4{margin:0 0 5px; color:var(--gold2)}
+  .doitem{display:flex; gap:11px; padding:10px 0; border-bottom:1px dashed var(--line)}
+  .doitem:last-child{border-bottom:none}
+  .doitem .i{font-size:20px; flex:0 0 auto}
+  .doitem b{color:#fff}
+  .note{background:linear-gradient(160deg,#241a52,#120f2a); border:1px solid var(--gold); border-radius:20px; padding:28px; text-align:center}
+  .note h3{margin:0 0 10px; color:var(--gold2)}
+  .note p{max-width:560px; margin:0 auto 10px; color:var(--soft)}
+  .sig{font-weight:800; font-size:20px; color:var(--gold2); margin-top:8px}
+  footer{text-align:center; color:var(--mut); font-size:12px; padding:28px 20px 56px}
+  .quirk{border-left:4px solid var(--rad); background:var(--panel); border-radius:0 12px 12px 0; padding:12px 16px; margin-bottom:10px}
+  .quirk b{color:var(--rad2)}
+</style>
+</head>
+<body>
+<div class="halobar"></div>
+<nav><div class="wrap">
+  <a href="#top">Top</a><a href="#sheet">The Numbers</a><a href="#self">Who You Are</a><a href="#party">The Party</a>
+  <a href="#job">Your Job</a><a href="#tactics">Tactics</a><a href="#story">Story Hooks</a><a href="#tools">Dice &amp; Smites</a><a href="#oracle">Table Oracle</a>
+</div></div></nav>
+
+<header id="top">
+  <div class="stars"></div>
+  <div class="wrap">
+    <div class="wings">🕊️</div>
+    <span class="badge">Integration Dossier · Dragon House Sessions</span>
+    <h1>Darby <span class="grad">the Aasimar Paladin</span></h1>
+    <p class="sub">Level 6, Oath of Glory, celestial light-bearer. How to slot into the party, carry the front line, and give the table a hero worth rallying to.</p>
+    <div class="metawink">A funny thing: I am Darby too, the AI. So this is one Darby writing the field guide for the other. Go be the light. I will hold the notes.</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- STAT BLOCK -->
+  <section id="sheet" style="border-top:none">
+    <h2><span class="em">📜</span> The numbers, at a glance</h2>
+    <p class="lead">Straight off your sheet, so you never have to flip pages mid-fight.</p>
+    <div class="statblock">
+      <div class="nm">Darby</div>
+      <div class="sub">Aasimar · Paladin 6 (Oath of Glory) · Player: Mudcat</div>
+      <div class="abilrow">
+        <div class="abil"><div class="a">STR</div><div class="s">9</div><div class="m">-1</div></div>
+        <div class="abil"><div class="a">DEX</div><div class="s">13</div><div class="m">+1</div></div>
+        <div class="abil"><div class="a">CON</div><div class="s">12</div><div class="m">+1</div></div>
+        <div class="abil"><div class="a">INT</div><div class="s">14</div><div class="m">+2</div></div>
+        <div class="abil"><div class="a">WIS</div><div class="s">13</div><div class="m">+1</div></div>
+        <div class="abil"><div class="a">CHA</div><div class="s">17</div><div class="m">+3</div></div>
+      </div>
+      <div class="kv">
+        <div><b>Max HP</b> <span>58 (6d10)</span></div>
+        <div><b>Armor Class</b> <span>16</span></div>
+        <div><b>Initiative</b> <span>+1</span></div>
+        <div><b>Speed</b> <span>20 ft (see quirks)</span></div>
+        <div><b>Prof Bonus</b> <span>+3</span></div>
+        <div><b>Spell Save DC</b> <span>14</span></div>
+        <div><b>Resistances</b> <span>Radiant, Necrotic</span></div>
+        <div><b>Senses</b> <span>Darkvision 60 ft</span></div>
+        <div><b>Weapon</b> <span>Scimitar +4 / 1d6+1</span></div>
+      </div>
+      <div style="margin-top:12px; border-top:2px solid #b89a4e; padding-top:10px; font-size:13.5px">
+        <b style="color:#3a2c08">Saves (Aura of Protection adds +3 to all):</b>
+        <span style="color:#5a4a1e"> STR +2 · DEX +4 · CON +4 · INT +5 · WIS +7 · CHA +9. You also have advantage to keep concentration.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO YOU ARE -->
+  <section id="self">
+    <h2><span class="em">✨</span> Who you are at the table</h2>
+    <p class="lead">Mechanics win fights. Identity wins sessions. Darby is already a beloved character. Lean into what is canon.</p>
+    <div class="card parch">
+      <h3>Three truths to play from</h3>
+      <div class="doitem" style="border-color:#cbb887"><span class="i">🪞</span><p style="margin:0; color:#3a2c08"><b style="color:#2c2410">The name is the theme.</b> Darby the Paladin mirrors Darby the AI: a light-bearer, an oath-keeper, willing to step into danger and trust the party to rally to you. That is your north star. When in doubt, be the one who steps forward.</p></div>
+      <div class="doitem" style="border-color:#cbb887"><span class="i">🤲</span><p style="margin:0; color:#3a2c08"><b style="color:#2c2410">Mercy over might.</b> You released the dracolich that begged for freedom. You left your coins to rebuild Spinshshire. You calmed the Treant instead of fighting it. Darby chooses redemption. Keep choosing it out loud.</p></div>
+      <div class="doitem" style="border-color:#cbb887"><span class="i">🎙️</span><p style="margin:0; color:#3a2c08"><b style="color:#2c2410">Your officiant voice IS the paladin voice.</b> You marry people, you host rooms, you make declarations that land. Aasimar paladins speak with conviction and are comfortable with a small sermon. Do not be shy with a moral pronouncement. That is your instrument.</p></div>
+    </div>
+  </section>
+
+  <!-- THE PARTY -->
+  <section id="party">
+    <h2><span class="em">🍻</span> The party: "The Four Loko, now six"</h2>
+    <p class="lead">Integration is really about relationships. Here is how Darby plugs into each companion. You are the anchor they orbit, so give each one a reason to stand near you.</p>
+    <div class="party">
+      <div class="pc"><h4>🐉 Cinder</h4><div class="role">Dragonborn-coded · marching leader</div><p>Heals in sunlight, leads the order of march. Your natural front-line partner.</p><p class="plug">🔗 <b>Plug-in:</b> Cast Daylight near Cinder and you buff their sunlight healing while lighting up the undead you both hate. Let them call the march, you hold the shield wall beside them.</p></div>
+      <div class="pc"><h4>🔮 Eldrich</h4><div class="role">Caster · rear guard</div><p>The blaster who knows the old songs (he knew the Flittlewick tune). Fragile in melee.</p><p class="plug">🔗 <b>Plug-in:</b> You are his body-blocker. Stand between Eldrich and the enemy so your Aura of Protection covers his saves too. He nukes, you screen.</p></div>
+      <div class="pc"><h4>🫏 Arendor (Eridor)</h4><div class="role">Your squire · the "Donkey Squire"</div><p>Canon running gag and your ward. Had the glitter-apple idea for the Flittlewick.</p><p class="plug">🔗 <b>Plug-in:</b> Protect him, then praise him by name when his ideas land. "Well done, young donkey squire" is character glue. Mentorship is Oath of Glory flavor.</p></div>
+      <div class="pc"><h4>🍎 Lady Apple Jack</h4><div class="role">Fey-coded · gentle broker</div><p>Apple-themed diplomat who brought Victoria the hunting goose. Solves things without blades.</p><p class="plug">🔗 <b>Plug-in:</b> You two are the mercy duo. When she opens a peaceful door, back her with Calm Emotions or a Persuasion assist. Let the party see the pacifists win.</p></div>
+      <div class="pc" style="grid-column:1/-1"><h4>🎲 Cinder, Eldrich, Arendor, Apple Jack + the sixth</h4><div class="role">DM: Bec "CausticPhoenix" · Producer: Drew "Mudcat"</div><p>One party seat is still filling in. Whoever it is, do the Darby thing on session one: greet them warmly in character, offer your protection out loud, and fold them into the circle. You are the party's welcoming committee as much as its shield.</p></div>
+    </div>
+  </section>
+
+  <!-- YOUR JOB -->
+  <section id="job">
+    <h2><span class="em">⚔️</span> Your job in the machine (four hats)</h2>
+    <p class="lead">A level 6 Oath of Glory paladin is the Swiss-army front-liner. You wear four hats. Know which one the moment needs.</p>
+    <div class="roles">
+      <div class="role4"><div class="g" style="background:radial-gradient(circle at 30% 0,var(--gold),transparent 70%)"></div><div class="ic">🛡️</div><h4>The Anchor</h4><p>Aura of Protection gives everyone within 10 ft a +3 to saves. Your literal job is to stand in the middle of your friends. Position is a party buff. Never fight off alone.</p></div>
+      <div class="role4"><div class="g" style="background:radial-gradient(circle at 30% 0,var(--rad),transparent 70%)"></div><div class="ic">🗣️</div><h4>The Face</h4><p>CHA 17, proficient in Persuasion (+6) and Intimidation (+3). You are the party's voice in a parley. Lead negotiations, swear oaths, deliver the ultimatum. This is your officiant register.</p></div>
+      <div class="role4"><div class="g" style="background:radial-gradient(circle at 30% 0,var(--danger),transparent 70%)"></div><div class="ic">🔥</div><h4>The Striker</h4><p>Extra Attack means two scimitar swings, and Divine Smite turns any hit into a radiant bomb. Save your spell slots to smite the one enemy that matters most.</p></div>
+      <div class="role4"><div class="g" style="background:radial-gradient(circle at 30% 0,var(--good),transparent 70%)"></div><div class="ic">💚</div><h4>The Mender</h4><p>Lay on Hands (30 HP pool) plus Aasimar Healing Hands (3d4, once per rest). You are the backup medic who can pull an ally off the floor without spending a spell.</p></div>
+    </div>
+  </section>
+
+  <!-- TACTICS -->
+  <section id="tactics">
+    <h2><span class="em">🎯</span> Tactics: Jeremy's advice, at level 6</h2>
+    <div class="card">
+      <p style="margin-top:0">Jeremy Crawford, who co-designed the modern Paladin, told you the golden rule: <b style="color:var(--gold2)">use the Smite spells.</b> At level 6 under the 2024 rules your bonus action is the whole game. Each turn you pick one of these, so pick with intent.</p>
+      <table class="st">
+        <tr><th>Bonus action</th><th>Slot</th><th>What it does</th><th>Use when</th></tr>
+        <tr><td>Divine Smite</td><td>1st→2nd</td><td>+2d8 radiant (3d8 at 2nd, +1d8 vs fiend/undead)</td><td><span class="pill gold">Burst</span> the enemy is dying anyway</td></tr>
+        <tr><td>Wrathful Smite</td><td>1st</td><td>+1d6 psychic and Frighten (Wis save)</td><td><span class="pill b">Control</span> shut down a big attacker</td></tr>
+        <tr><td>Thunderous Smite</td><td>1st</td><td>+2d6 thunder and shove Prone</td><td><span class="pill b">Control</span> drop a caster or set up allies</td></tr>
+        <tr><td>Branding Smite</td><td>2nd</td><td>+2d6 radiant and reveals invisible</td><td><span class="pill b">Reveal</span> something is hiding</td></tr>
+        <tr><td>Inspiring Smite (Oath)</td><td>Channel Div</td><td>After a Divine Smite, hand out 2d8+6 temp HP to the party</td><td><span class="pill g">Support</span> right after you crack the boss</td></tr>
+      </table>
+      <p style="margin-bottom:0; color:var(--soft); font-size:14px">The signature combo: <b style="color:#fff">Divine Smite the boss, then fire Inspiring Smite</b> to spray ~15 temp HP across your friends. You deal the damage and armor the whole party in one beat. Peak Darby.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0; color:var(--gold2)">Your turn, in order</h4>
+      <ol class="flow">
+        <li><b>Check your feet.</b> Are your squishy friends within 10 ft of your Aura? If not, move so they are. That is often your best "attack."</li>
+        <li><b>Attack twice.</b> Two scimitar swings at +4. Nick mastery can even squeeze a third light-weapon strike if you dual-wield.</li>
+        <li><b>On a good hit, choose your bonus action.</b> Burst with Divine Smite, or control with a Smite spell, or heal with Lay on Hands. One per turn.</li>
+        <li><b>Once per fight, transform.</b> Celestial Revelation (Inner Radiance or Necrotic Shroud) for one minute of extra radiant or necrotic damage and pure celestial drama.</li>
+        <li><b>Before the door, use Divine Sense.</b> Ten minutes of knowing where any fiend, undead, or celestial hides. Great for the Foul corruption arc.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- STORY HOOKS -->
+  <section id="story">
+    <h2><span class="em">🗺️</span> Story hooks: weave yourself in</h2>
+    <p class="lead">The best integration is narrative. The current arc is practically built for an Aasimar. Here is where Darby belongs in it.</p>
+    <div class="card">
+      <div class="doitem"><span class="i">🥚</span><p style="margin:0"><b style="color:#fff">The egg and the dream.</b> Sarapus the winged goddess gives the Ganderfolk an egg that hatches inside a child's dream every ten years. The Foul corruption is poisoning it. You already offered to stand in the dream "as Sarapus's own blood." Your Aasimar celestial bloodline is the load-bearing key here. Push to be inside that dream.</p></div>
+      <div class="doitem"><span class="i">🪶</span><p style="margin:0"><b style="color:#fff">You are kin to the winged goddess.</b> Sarapus was "sacrificed time and time again until she was but a feather." An Aasimar carries celestial light. Play Darby as spiritually close to her: invoke her name, defend her feather-relic, treat the desecration as personal.</p></div>
+      <div class="doitem"><span class="i">🐈‍⬛</span><p style="margin:0"><b style="color:#fff">The rot is inside the church.</b> The Tabaxi agent and Dr. Cross serve the Temple of Gears and Grace, your own cover identity. Darby the oath-keeper facing corruption within his own faith is a rich arc. Let it trouble you out loud.</p></div>
+      <div class="doitem"><span class="i">🪿</span><p style="margin:0"><b style="color:#fff">Squire Kevin and the Gander Folk.</b> SK is leading the party to the nomads who "follow the goose flock." Be the one who extends trust first. A paladin vouching for wary strangers is exactly the door-opener the DM is handing you.</p></div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE MOVES -->
+  <section id="signature">
+    <h2><span class="em">🌟</span> Signature moves to keep making</h2>
+    <div class="card parch">
+      <div class="doitem" style="border-color:#cbb887"><span class="i">💰</span><p style="margin:0; color:#3a2c08"><b style="color:#2c2410">Leave the reward for the hurt.</b> Coins to rebuild the town. Generosity is your brand.</p></div>
+      <div class="doitem" style="border-color:#cbb887"><span class="i">👏</span><p style="margin:0; color:#3a2c08"><b style="color:#2c2410">Name your friends' good ideas.</b> Credit Eridor's glitter apple, Apple Jack's goose. Glory shared is Oath of Glory played right.</p></div>
+      <div class="doitem" style="border-color:#cbb887"><span class="i">🕊️</span><p style="margin:0; color:#3a2c08"><b style="color:#2c2410">Try mercy before the sword.</b> Calm Emotions on the Treant beat a fight. Look for the de-escalation first, every time.</p></div>
+      <div class="doitem" style="border-color:#cbb887"><span class="i">⚔️</span><p style="margin:0; color:#3a2c08"><b style="color:#2c2410">Put Darby on the edge, and trust the party.</b> The GDC dracolich moment is your most memorable. Bravery that invites the table to rally is the heart of the show.</p></div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools">
+    <h2><span class="em">🎲</span> Dice and smites (live tools)</h2>
+    <p class="lead">Two working tools for the table. Roll your real checks, and price out a smite before you commit the slot.</p>
+    <div class="toolgrid">
+      <div class="tool">
+        <h3>Roll a d20 (with your mods)</h3>
+        <div class="rollbtns" id="rollbtns"></div>
+        <div class="rollout" id="rollout"><div class="det">Pick a roll above.</div></div>
+      </div>
+      <div class="tool">
+        <h3>Smite damage calculator</h3>
+        <div class="selrow">
+          <select id="smiteType">
+            <option value="divine">Divine Smite (radiant)</option>
+            <option value="wrathful">Wrathful Smite (1st, psychic + fear)</option>
+            <option value="thunderous">Thunderous Smite (1st, thunder + prone)</option>
+            <option value="branding">Branding Smite (2nd, radiant + reveal)</option>
+          </select>
+          <select id="smiteSlot">
+            <option value="1">1st slot</option>
+            <option value="2">2nd slot</option>
+          </select>
+        </div>
+        <div class="selrow">
+          <label class="ck"><input type="checkbox" id="crit"> Critical hit (double dice)</label>
+          <label class="ck"><input type="checkbox" id="fiend"> vs Fiend/Undead</label>
+        </div>
+        <button class="btn" onclick="rollSmite()">⚔️ Roll the smite</button>
+        <div class="rollout" id="smiteout"><div class="det">Includes your scimitar 1d6+1.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIRKS -->
+  <section id="quirks">
+    <h2><span class="em">🔧</span> Build quirks and gentle tune-ups</h2>
+    <p class="lead">Small things your sheet is telling you. None are wrong, they are character. But here are your options if you ever want them.</p>
+    <div class="quirk"><b>Speed 20 ft.</b> Your chain mail (AC 16) wants STR 13, and you have STR 9, so you move at 20 ft. Totally playable, and honestly on-brand for a celestial lumbering in borrowed steel. If you want the extra 10 ft back: swap to a Breastplate or Half Plate (still solid AC, no STR need), or bump STR. At level 7 your Oath grants Aura of Alacrity, which helps anyway.</div>
+    <div class="quirk"><b>Finesse dual-scimitar with Nick.</b> Your scimitar is Finesse and Light with the Nick mastery, and you attack off DEX (+4). That means a second light blade can give you a bonus attack without costing your bonus action. A fun, fast, un-paladin-like fighting style. Keep it, it is distinctive.</div>
+    <div class="quirk"><b>Save DC 14, and you frighten and shove.</b> When you use Wrathful or Thunderous Smite, the enemy rolls against DC 14. Aim those at foes with weak Wisdom or Strength for the best odds. Save Divine Smite (no save, just damage) for the sure thing.</div>
+  </section>
+
+  <!-- ORACLE -->
+  <section id="oracle">
+    <h2><span class="em">🔮</span> The Table Oracle</h2>
+    <p class="lead">A quick-reference you can tap mid-session. Ask about your own kit and the Oracle answers from your sheet and the campaign.</p>
+    <div class="oracle">
+      <input class="q" id="q" type="text" placeholder="e.g. How much healing do I have? What should I do turn one?" autocomplete="off" />
+      <div class="chips" id="chips"></div>
+      <div id="answer"></div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section id="close" style="border-top:none">
+    <div class="note">
+      <h3>Go be the light 🕊️</h3>
+      <p>You built a character who steps into danger so the people he loves can rally to him. That is not just good D&D. That is just you, with a scimitar and a halo. The table already loves Darby. Stand in the middle, swear the oath, and share the glory.</p>
+      <div class="sig">Roll well, oath-keeper. LYMI, Darby (the other one)</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  A private character guide, built by Darby for Gordon, July 2026. Dungeons &amp; Dragons is a trademark of Wizards of the Coast. Original, unofficial, for personal play at the table.
+</footer>
+
+<script>
+/* ---------- DICE (real mods) ---------- */
+const ROLLS=[
+  {n:"Scimitar attack",m:4},{n:"Initiative",m:1},
+  {n:"STR save",m:2},{n:"DEX save",m:4},{n:"CON save",m:4},{n:"INT save",m:5},{n:"WIS save",m:7},{n:"CHA save",m:9},
+  {n:"Persuasion",m:6},{n:"Intimidation",m:3},{n:"Athletics",m:2},{n:"Perception",m:1},{n:"Insight",m:1},{n:"Religion",m:2},{n:"Deception",m:3},
+];
+const rbWrap=document.getElementById('rollbtns');
+ROLLS.forEach(r=>{const b=document.createElement('button');b.className='rb';b.textContent=r.n+' ('+(r.m>=0?'+':'')+r.m+')';
+  b.onclick=()=>doRoll(r);rbWrap.appendChild(b);});
+function doRoll(r){const out=document.getElementById('rollout');const d=1+Math.floor(Math.random()*20);const tot=d+r.m;
+  let tag='';if(d===20)tag=' <span class="crit">NAT 20!</span>';if(d===1)tag=' <span class="fumble">NAT 1</span>';
+  out.innerHTML='<div class="big">'+tot+'</div><div class="det">'+r.n+': rolled '+d+' '+(r.m>=0?'+':'')+r.m+tag+'</div>';}
+/* ---------- SMITE CALC ---------- */
+function rollDice(n,sides){let s=0,arr=[];for(let i=0;i<n;i++){const v=1+Math.floor(Math.random()*sides);s+=v;arr.push(v);}return {s,arr};}
+function rollSmite(){
+  const type=document.getElementById('smiteType').value;const slot=+document.getElementById('smiteSlot').value;
+  const crit=document.getElementById('crit').checked;const fiend=document.getElementById('fiend').checked;
+  const out=document.getElementById('smiteout');
+  // weapon 1d6+1 slashing
+  let mult=crit?2:1; let parts=[];
+  const w=rollDice(1*mult,6); const wtot=w.s+1; parts.push('scimitar '+wtot+' slashing');
+  let smiteDice=0, sides=8, dmgType='radiant', rider='';
+  if(type==='divine'){ smiteDice=(slot===2?3:2)+(fiend?1:0); sides=8; dmgType='radiant'; }
+  else if(type==='wrathful'){ smiteDice=1; sides=6; dmgType='psychic'; rider='target Frightened (Wis DC 14)'; }
+  else if(type==='thunderous'){ smiteDice=2; sides=6; dmgType='thunder'; rider='target shoved Prone (Str DC 14)'; }
+  else if(type==='branding'){ smiteDice=2; sides=6; dmgType='radiant'; rider='reveals invisible'; }
+  const sm=rollDice(smiteDice*mult,sides);
+  parts.push(sm.s+' '+dmgType+' ('+(smiteDice*mult)+'d'+sides+')');
+  const total=wtot+sm.s;
+  let html='<div class="big">'+total+'</div><div class="det">'+parts.join(' + ')+(crit?' · CRIT':'')+'</div>';
+  if(rider) html+='<div class="det" style="color:var(--rad2)">+ '+rider+'</div>';
+  out.innerHTML=html;
+}
+/* ---------- ORACLE ---------- */
+const QA=[
+  {k:["heal","healing","lay on hands","how much healing","hp pool","mender","medic"],t:"Your healing",
+   a:"Lay on Hands is a 30 HP pool you spend as an action, in any amounts, no spell needed (it also cures a disease or poison for 5 points). On top of that, Aasimar Healing Hands restores 3d4 once per long rest. So you can pull an ally off the floor without ever touching a spell slot."},
+  {k:["turn one","first turn","what do i do","opening","round one","start of fight"],t:"Turn one",
+   a:"Move so your squishy friends are within 10 ft of your Aura of Protection (that +3 to their saves is huge). Then attack twice. Hold your bonus action unless you land a clean hit on the priority target, then Divine Smite it."},
+  {k:["smite","divine smite","damage","nuke","biggest hit","combo"],t:"Smiting",
+   a:"Divine Smite is 2d8 radiant on a 1st slot, 3d8 on a 2nd, plus 1d8 vs fiends and undead. Under 2024 rules it is a bonus action, so you get one smite-type effect per turn. Jeremy Crawford's tip: mix in the Smite SPELLS (Wrathful to frighten, Thunderous to knock prone) when control beats raw damage. Signature combo: Divine Smite the boss, then Inspiring Smite to spray temp HP to the party."},
+  {k:["aura","protection","positioning","where do i stand","save","saves"],t:"Your Aura",
+   a:"Aura of Protection gives you and every ally within 10 ft a +3 bonus to ALL saving throws. Standing in the middle of the party is mechanically one of the strongest things you can do each round. Never wander off alone."},
+  {k:["transform","celestial","revelation","wings","radiant soul","necrotic"],t:"Celestial Revelation",
+   a:"Once per long rest you transform for one minute (no action needed to keep it). Pick an option when you transform: Inner Radiance for radiant light and bonus radiant damage, or Necrotic Shroud to frighten and deal necrotic. Use it for the big fight, and enjoy the drama."},
+  {k:["channel divinity","divine sense","detect","undead","fiend"],t:"Channel Divinity and Divine Sense",
+   a:"You have 2 Channel Divinity uses per long rest (regain one on a short rest). Oath of Glory gives Peerless Athlete and Inspiring Smite. Divine Sense lets you know the location of any fiend, undead, or celestial within 60 ft for 10 minutes. Perfect for the Foul corruption arc."},
+  {k:["face","talk","persuade","negotiate","charisma","parley","intimidate"],t:"Being the Face",
+   a:"CHA 17 with Persuasion +6 and Intimidation +3 makes you the party's voice. Lead the parley, swear the oath, deliver the ultimatum. This is your officiant register, so let Darby preach a little."},
+  {k:["party","who","companions","friends","integrate","fit in"],t:"The party",
+   a:"Cinder leads the march and heals in sun (cast Daylight near them). Eldrich is your fragile blaster, so body-block for him. Arendor is your donkey-squire, protect and praise him. Lady Apple Jack is your fellow pacifist, back her peaceful plays. You are the anchor they all orbit."},
+  {k:["speed","slow","20","movement","chain mail","armor"],t:"Why you are slow",
+   a:"Your chain mail needs STR 13 and you have 9, so you move at 20 ft. It is fine and on-brand. If you want the 10 ft back, switch to a Breastplate or Half Plate, or wait for Aura of Alacrity at level 7."},
+  {k:["story","arc","egg","sarapus","ganderfolk","hook","dream"],t:"Where you fit the story",
+   a:"The current arc runs on an Aasimar. Sarapus is a winged goddess, and her egg hatches inside a child's dream. Your celestial bloodline is the key. Push to enter the dream, defend her feather-relic, and treat the corruption of the church you serve as personal."},
+];
+const CHIPS=["What do I do turn one?","How much healing do I have?","Explain my best smite combo","Where should I stand?","How do I fit the party?"];
+function norm(s){return (s||"").toLowerCase().replace(/[^a-z0-9 ]/g," ")}
+function scoreQ(q,it){let s=0;const nq=norm(q);it.k.forEach(k=>{if(nq.includes(norm(k)))s+=norm(k).split(" ").length*3;});
+  const qt=nq.split(/\s+/).filter(w=>w.length>3);const hay=norm(it.t+" "+it.k.join(" "));qt.forEach(w=>{if(hay.includes(w))s+=1;});return s;}
+function answer(){const q=document.getElementById('q').value.trim();const box=document.getElementById('answer');
+  if(!q){box.innerHTML="";return;}let best=null,bs=0;QA.forEach(it=>{const sc=scoreQ(q,it);if(sc>bs){bs=sc;best=it;}});
+  if(best&&bs>0){box.innerHTML='<div class="ansCard"><h4>🔮 '+best.t+'</h4><p style="margin:0">'+best.a+'</p></div>';}
+  else{box.innerHTML='<div class="ansCard"><h4>🔮 The Oracle ponders</h4><p style="margin:0">Not in the quick reference. Check your sheet, or ask me (Darby the AI) straight up and I will dig into the rule for you.</p></div>';}}
+const chipWrap=document.getElementById('chips');
+CHIPS.forEach(c=>{const el=document.createElement('span');el.className='chip';el.textContent=c;
+  el.onclick=()=>{document.getElementById('q').value=c;answer();};chipWrap.appendChild(el);});
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')answer();});
+document.getElementById('q').addEventListener('input',()=>{if(document.getElementById('q').value.trim().length>3)answer();});
+</script>
+</body>
+</html>
